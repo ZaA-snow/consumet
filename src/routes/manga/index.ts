@@ -14,9 +14,12 @@ const routes = async (fastify: FastifyInstance, options: RegisterOptions) => {
   await fastify.register(managreader, { prefix: '/managreader' });
 
   fastify.get('/', async (request: any, reply: any) => {
-    reply.status(200).send('Welcome to Consumet Manga our available providers are: ' +
-      PROVIDERS_LIST.MANGA.map((provider: any) => provider.toString.name).join(', '));
-
+    reply
+      .status(200)
+      .send(
+        'Welcome to Consumet Manga our available providers are: ' +
+          PROVIDERS_LIST.MANGA.map((provider: any) => provider.toString.name).join(', '),
+      );
   });
 
   fastify.get('/:mangaProvider', async (request: FastifyRequest, reply: FastifyReply) => {
